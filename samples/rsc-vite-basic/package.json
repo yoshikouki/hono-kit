@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@yoshikouki/hono-rsc-renderer": "workspace:*",
-    "hono": "^4.13.20",
+    "hono": "^4.13.23",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1"
@@ -24,6 +24,6 @@
     "@vitejs/plugin-rsc": "^0.5.38",
     "babel-plugin-react-compiler": "^1.0.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   }
 }
