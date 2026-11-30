@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@yoshikouki/hono-file-router": "workspace:*",
-    "hono": "^4.13.20"
+    "hono": "^4.13.23"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
