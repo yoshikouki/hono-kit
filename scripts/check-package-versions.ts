@@ -48,7 +48,7 @@ const diffCommand = [
   "git",
   "diff",
   "--name-only",
-  "--diff-filter=ACMRT",
+  "--no-renames",
   baseRevision,
 ];
 if (headRevision) {
