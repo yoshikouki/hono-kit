@@ -8,8 +8,9 @@ SSR output stays under `dist/rsc`, so the generated `dist/rsc/wrangler.json`
 describes a self-contained deploy bundle. The renderer continues to discover
 its SSR entry through `import.meta.viteRsc.import()`.
 
-The same Worker route serves HTML by default and Flight when the request sends
-`RSC: 1` or `Accept: text/x-component`.
+The same Worker route selects Flight when the request sends `RSC: 1` and
+otherwise selects HTML. `Accept` must allow the selected media type. A request
+with `Accept: text/x-component` and no `RSC: 1` receives `406 Not Acceptable`.
 
 ```sh
 bun run dev
