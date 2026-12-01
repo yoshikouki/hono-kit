@@ -37,16 +37,15 @@ npm install @yoshikouki/hono-rsc-renderer@beta
 
 The router package is the source of truth for route source contracts, path
 normalization, manifests, route ordering, generated-route collision checks,
-directory metadata, and Hono mounting. File discovery stays with applications
-and build tools. The RSC renderer keeps presentation and transport details out
+and Hono mounting. File discovery stays with applications and build tools.
+The RSC renderer keeps presentation and transport details out
 of the route core. Applications compile Markdown and MDX with standard build
 tool integrations and pass the resulting components to ordinary Hono handlers.
 
 Package contracts live with the package that owns them:
 
 - [`packages/hono-file-router`](packages/hono-file-router) documents route
-  source contracts, path conventions, manifests, directory helpers, and Hono
-  mounting.
+  source contracts, path conventions, manifests, and Hono mounting.
 - [`packages/hono-rsc-renderer`](packages/hono-rsc-renderer) documents Hono RSC
   renderer middleware, same-path Flight negotiation, and Vite RSC setup.
 

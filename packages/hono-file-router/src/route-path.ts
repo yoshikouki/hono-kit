@@ -37,11 +37,6 @@ export function normalizePath(value: string): string {
   return value.replaceAll("\\", "/").replace(/\/+/gu, "/");
 }
 
-export function dirname(path: string): string {
-  const index = path.lastIndexOf("/");
-  return index === -1 ? "" : path.slice(0, index);
-}
-
 function dynamicSegmentName(segment: string, file: string): string | null {
   const catchAllName = segment.match(RE_CATCH_ALL_SEGMENT)?.groups?.name;
   if (catchAllName) {
@@ -286,32 +281,4 @@ export function sortRoutesBySpecificity<T extends RoutePathEntry>(
   routes: T[]
 ): T[] {
   return [...routes].sort((a, b) => compareRouteSpecificity(a.path, b.path));
-}
-
-function routeParamName(segment: string): string | null {
-  return (
-    segment.match(RE_PLAIN_DYNAMIC_PATH_SEGMENT)?.groups?.name ??
-    segment.match(RE_CATCH_ALL_PATH_SEGMENT)?.groups?.name ??
-    null
-  );
-}
-
-export function pathnameFromRoutePath(
-  routePath: string,
-  params: Record<string, string>
-): string {
-  const segments = routePath
-    .split("/")
-    .filter(Boolean)
-    .map((segment) => {
-      const paramName = routeParamName(segment);
-      if (!paramName) {
-        return segment;
-      }
-
-      const value = params[paramName];
-      return value === undefined ? segment : encodeURIComponent(value);
-    });
-
-  return segments.length > 0 ? `/${segments.join("/")}` : "/";
 }
