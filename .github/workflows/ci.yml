@@ -39,10 +39,7 @@ jobs:
 
       - name: Verify changed package versions
         if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: bun run release:check "$BASE_SHA" "$HEAD_SHA"
+        run: bun run release:check HEAD^1 HEAD
 
       - name: Lint
         run: bun run lint
