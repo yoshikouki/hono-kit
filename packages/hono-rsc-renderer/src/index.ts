@@ -116,14 +116,20 @@ async function defaultRenderRsc(
   });
 }
 
-function appendVary(headers: Headers, names: readonly string[]): void {
-  const currentValue = headers.get("Vary") ?? "";
+function withVary(
+  c: Context,
+  response: Response,
+  names: readonly string[]
+): Response {
+  const contextHeaders = c.res.headers;
+  const contextVary = contextHeaders.get("Vary");
+  const currentValue = contextVary ?? response.headers.get("Vary") ?? "";
   const existing = currentValue
     .split(",")
     .map((name) => name.trim())
     .filter(Boolean);
   if (existing.includes("*")) {
-    return;
+    return response;
   }
   const normalized = new Set(existing.map((name) => name.toLowerCase()));
   for (const name of names) {
@@ -134,7 +140,13 @@ function appendVary(headers: Headers, names: readonly string[]): void {
       normalized.add(normalizedName);
     }
   }
-  headers.set("Vary", existing.join(", "));
+  const vary = existing.join(", ");
+  // Hono copies existing context headers over returned response headers.
+  if (contextVary !== null) {
+    contextHeaders.set("Vary", vary);
+  }
+  response.headers.set("Vary", vary);
+  return response;
 }
 
 function normalizeVaryHeaders(
@@ -193,8 +205,7 @@ function htmlResponse(
   if (nonce !== undefined && !response.headers.has("Cache-Control")) {
     response.headers.set("Cache-Control", NONCE_HTML_CACHE_CONTROL);
   }
-  appendVary(response.headers, varyHeaders);
-  return response;
+  return withVary(c, response, varyHeaders);
 }
 
 function rscResponse(
@@ -208,17 +219,14 @@ function rscResponse(
   if (!response.headers.has("Cache-Control")) {
     response.headers.set("Cache-Control", RSC_CACHE_CONTROL);
   }
-  appendVary(response.headers, varyHeaders);
-  return response;
+  return withVary(c, response, varyHeaders);
 }
 
 function notAcceptableResponse(
   c: Context,
   varyHeaders: readonly string[]
 ): Response {
-  const response = c.body(null, 406);
-  appendVary(response.headers, varyHeaders);
-  return response;
+  return withVary(c, c.body(null, 406), varyHeaders);
 }
 
 function createRenderer<E extends Env>(

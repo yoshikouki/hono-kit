@@ -326,6 +326,35 @@ test("preserves an existing Vary wildcard unchanged", async () => {
   expect(response.headers.get("Vary")).toBe("*");
 });
 
+test.each([
+  ["HTML", new Headers({ Accept: "text/html" }), 200],
+  ["Flight", new Headers({ Accept: "text/x-component", RSC: "1" }), 200],
+  ["406", new Headers({ Accept: "application/json" }), 406],
+] as const)(
+  "merges Vary from c.res on %s responses",
+  async (_, headers, status) => {
+    const app = new Hono();
+
+    app.use("*", async (c, next) => {
+      c.res.headers.set("Vary", "Accept-Language, accept");
+      await next();
+    });
+    app.use(
+      "*",
+      rscRenderer(undefined, {
+        renderHtml: async (rscStream) => rscStream,
+        renderRsc: (node) => textStream(String(node)),
+      })
+    );
+    app.get("/", (c) => c.render("content"));
+
+    const response = await app.request("/", { headers });
+
+    expect(response.status).toBe(status);
+    expect(varyTokens(response)).toEqual(["accept", "accept-language", "rsc"]);
+  }
+);
+
 test("preserves an explicit Cache-Control for nonce-bearing HTML", async () => {
   const app = new Hono();
 
