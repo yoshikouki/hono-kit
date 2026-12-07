@@ -20,10 +20,10 @@
     "@mdx-js/rollup": "^3.1.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-rsc": "^0.5.38",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^6.0.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   }
 }
