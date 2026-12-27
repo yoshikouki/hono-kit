@@ -95,4 +95,4 @@ const testPreview = async () => {
 await testDev();
 await run("build", "Vite build");
 await testPreview();
-await run("deploy:dry-run", "Wrangler deploy dry run");
+await run("deploy:dry-run", "Cloudflare deploy dry run");
