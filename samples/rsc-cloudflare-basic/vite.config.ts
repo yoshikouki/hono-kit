@@ -13,12 +13,6 @@ export default defineConfig({
     }),
   ],
   environments: {
-    ssr: {
-      build: {
-        // Keep the child environment inside the deployable Worker output.
-        outDir: "./dist/rsc/ssr",
-      },
-    },
     client: {
       build: {
         rollupOptions: {

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy:dry-run": "wrangler deploy --dry-run --config dist/rsc/wrangler.json",
+    "deploy:dry-run": "cf deploy --prebuilt --dry-run",
     "test": "node test-runtime.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
@@ -23,8 +23,8 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2",
-    "wrangler": "^4.173.1"
+    "vite": "^8.4.2"
   }
 }
