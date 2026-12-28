@@ -13,8 +13,8 @@
     "hono": "^4.13.23"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
